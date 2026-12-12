@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cogdesk: a desktop environment for Android, written in Rust</title>
+<meta name="description" content="Cogdesk is a desktop environment that runs as an app on Android. It is in development.">
+<link rel="icon" href="images/app-icon.png">
+<link rel="apple-touch-icon" href="images/app-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&family=Sora:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="wrap top">
+  <a class="brand" href="#"><img src="images/app-logo.png" alt="" width="40" height="40">Cogdesk</a>
+  <button id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav id="nav">
+    <a href="#design">How it works</a><a href="#files">Files</a><a href="#status">Progress</a><a href="#download">Download</a><a href="#faq">Questions</a>
+  </nav>
+</header>
+
+<main>
+<section class="wrap hero">
+  <div>
+    <h1>A desktop on your Android device, built in Rust</h1>
+    <p>Cogdesk runs as an ordinary app. It gives you windows, files and desktop tools, while your Android system stays as it is.</p>
+    <p class="note"><b>Early test build.</b> Cogdesk is still in development, so expect missing features and bugs.</p>
+    <a class="btn" href="#download">Get the test build</a>
+  </div>
+  <img class="logo" src="images/app-logo.png" alt="Cogdesk logo: an Android robot on a monitor inside an orange gear" width="440" height="440">
+</section>
+
+<figure class="wrap">
+  <div class="desk" aria-hidden="true">
+    <div class="win w1"><div class="bar">Files<i></i></div><ul><li>Documents</li><li>Downloads</li><li>Pictures</li><li>Projects</li></ul></div>
+    <div class="win w2"><div class="bar">Notes<i></i></div><p>Ideas for today</p><span></span><span></span><span></span></div>
+    <div class="dock"><img src="images/app-icon.png" alt="" width="36" height="36"><b>Files</b><b>Notes</b><b>Settings</b></div>
+  </div>
+  <figcaption>Concept illustration of the desktop, not a screenshot.</figcaption>
+</figure>
+
+<section class="wrap" id="design">
+  <h2>How it is designed</h2>
+  <div class="cols">
+    <div><h3>Your Android stays untouched</h3><p>Cogdesk does not replace, root or modify Android. Android still handles hardware and app security.</p></div>
+    <div><h3>Its own private space</h3><p>The desktop keeps its files in a virtual file system inside the app’s private storage.</p></div>
+    <div><h3>You choose what is shared</h3><p>Shared folders are picked through Android’s own folder picker, so access covers the folder you select. This is not in the test build yet.</p></div>
+  </div>
+</section>
+
+<section class="wrap" id="files">
+  <h2>Explore the planned folders</h2>
+  <p>Select a location to see what it holds.</p>
+  <div class="explorer">
+    <div id="roots" role="group" aria-label="Locations"></div>
+    <ul id="folders" aria-live="polite"></ul>
+  </div>
+</section>
+
+<section class="wrap" id="status">
+  <h2>Progress</h2>
+  <div class="cols">
+    <div class="state ok"><h3>Working</h3><ul><li>An earlier build compiled and launched on Android</li></ul></div>
+    <div class="state test"><h3>Written, not in this download</h3><ul><li>Folder picker bridge</li><li>New logo and app icon</li></ul></div>
+    <div class="state plan"><h3>Planned</h3><ul><li>Full shared-folder browsing</li><li>Better Files and Notes apps</li><li>Application management</li><li>Sandboxed Rust apps with WebAssembly</li></ul></div>
+  </div>
+</section>
+
+<section class="wrap" id="download">
+  <h2>Download the test build</h2>
+  <p>Android 7.0 or later on a 64-bit ARM (arm64) device. 2.4 MB. The app requests no Android permissions.</p>
+  <p><a class="btn" href="downloads/Cogdesk-OS.apk" download>Download Cogdesk APK</a></p>
+  <ul class="facts">
+    <li>It installs under the earlier name, RustDesk OS (com.rustdesk.os), without the new icon.</li>
+    <li>It is a debug build, signed with an Android debug key, and meant for testing only.</li>
+    <li>Android will ask you to allow installs from your browser or file manager. Turn that off again afterwards.</li>
+  </ul>
+  <p>To check your file is the same one, compare its SHA-256:</p>
+  <code>7d83f23d94153e3c1c25c5c7c4bbf14d814be1428d3278e525987c592e435fbb</code>
+</section>
+
+<section class="wrap" id="faq">
+  <h2>Questions</h2>
+  <details><summary>Is this a full operating system?</summary><p>No. It is a desktop environment that runs inside Android as an app.</p></details>
+  <details><summary>Will it run my Android or Linux apps?</summary><p>Not in the current scope.</p></details>
+  <details><summary>Where can I download it?</summary><p>Only from the download section on this website. Treat copies from anywhere else as unofficial.</p></details>
+  <p id="links"></p>
+</section>
+</main>
+
+<footer class="wrap">
+  <p><a href="legal.html">Privacy and terms</a></p>
+  <p>© <span id="year"></span> Cogdesk. An independent project, not affiliated with the Rust Foundation or Google.</p>
+  <p>Android is a trademark of Google LLC. The Android robot is reproduced or modified from work created and shared by Google and used according to terms described in the <a href="https://creativecommons.org/licenses/by/3.0/">Creative Commons 3.0 Attribution License</a>.</p>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>
