@@ -1,37 +1,86 @@
-name: Cogdesk OS Rust Build
+name: Cogdesk OS Build
 
 on:
   push:
-    branches: [main]
+    branches: [main, android-rust-gui]
   pull_request:
     branches: [main]
   workflow_dispatch:
 
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+
 jobs:
-  build:
+  rust:
+    name: Rust tests and desktop build
     runs-on: ubuntu-latest
     steps:
-      - name: Check out repository
-        uses: actions/checkout@v4
-
-      - name: Install stable Rust
-        uses: dtolnay/rust-toolchain@stable
-
-      - name: Cache Rust dependencies
-        uses: Swatinem/rust-cache@v2
-
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
       - name: Run workspace tests
         run: cargo test --workspace
-
-      - name: Check graphical mobile crate
+      - name: Check Android GUI crate on host
         run: cargo check -p cogdesk-mobile
-
-      - name: Build Cogdesk OS
+      - name: Build desktop binary
         run: cargo build --release -p cogdesk
-
-      - name: Upload Linux executable
+      - name: Upload desktop binary
         uses: actions/upload-artifact@v4
         with:
           name: cogdesk-linux
           path: target/release/cogdesk
+          if-no-files-found: error
+
+  android:
+    name: Android arm64 native build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-linux-android
+      - uses: Swatinem/rust-cache@v2
+      - name: Install Android SDK and NDK
+        uses: android-actions/setup-android@v3
+      - name: Install Android NDK
+        uses: nttld/setup-ndk@v1
+        id: ndk
+        with:
+          ndk-version: r29
+          add-to-path: true
+      - name: Install cargo-apk2
+        run: cargo install cargo-apk2 --locked
+      - name: Build release APK
+        env:
+          ANDROID_HOME: ${{ env.ANDROID_HOME }}
+          ANDROID_NDK_ROOT: ${{ steps.ndk.outputs.ndk-path }}
+        run: cargo apk2 build --target aarch64-linux-android --lib --release
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: cogdesk-android-arm64
+          path: target/release/apk/*.apk
+          if-no-files-found: warn
+
+  web:
+    name: WebAssembly build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-unknown-unknown
+      - uses: Swatinem/rust-cache@v2
+      - name: Check browser crate
+        run: cargo check -p cogdesk-web --target wasm32-unknown-unknown
+      - name: Build browser crate
+        run: cargo build --release -p cogdesk-web --target wasm32-unknown-unknown
+      - name: Upload WebAssembly module
+        uses: actions/upload-artifact@v4
+        with:
+          name: cogdesk-web-wasm
+          path: target/wasm32-unknown-unknown/release/cogdesk_web.wasm
           if-no-files-found: error
