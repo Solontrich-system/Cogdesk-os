@@ -1,0 +1,34 @@
+name: Cogdesk OS Rust Build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Install stable Rust
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Cache Rust dependencies
+        uses: Swatinem/rust-cache@v2
+
+      - name: Run workspace tests
+        run: cargo test --workspace
+
+      - name: Build Cogdesk OS
+        run: cargo build --release -p cogdesk
+
+      - name: Upload Linux executable
+        uses: actions/upload-artifact@v4
+        with:
+          name: cogdesk-linux
+          path: target/release/cogdesk
+          if-no-files-found: error
