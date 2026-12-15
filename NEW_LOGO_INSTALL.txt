@@ -1,0 +1,5 @@
+The new terminal-style Cogdesk logo is stored at:
+assets/branding/cogdesk-terminal-logo.png
+
+The System Information screen now loads this new file.
+The original assets/branding/app-icon.png and app-logo.png remain unchanged.

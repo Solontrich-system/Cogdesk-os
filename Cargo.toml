@@ -1,0 +1,14 @@
+[workspace]
+resolver = "2"
+members = ["crates/cogfs", "crates/cogdesk"]
+
+[workspace.package]
+version = "1.0.0"
+edition = "2021"
+license = "MIT"
+
+[workspace.dependencies]
+rusqlite = { version = "0.44", features = ["bundled"] }
+uuid = { version = "1", features = ["v4"] }
+thiserror = "2"
+fs2 = "0.4"
