@@ -23,6 +23,9 @@ jobs:
       - name: Run workspace tests
         run: cargo test --workspace
 
+      - name: Check graphical mobile crate
+        run: cargo check -p cogdesk-mobile
+
       - name: Build Cogdesk OS
         run: cargo build --release -p cogdesk
 
