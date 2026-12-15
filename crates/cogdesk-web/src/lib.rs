@@ -2,6 +2,8 @@
 //! This preview uses sample data. It does not access Android or CogFS storage.
 
 use eframe::egui;
+#[cfg(target_arch = "wasm32")]
+use wasm_bindgen::JsCast;
 
 const PAGES: [&str; 8] = ["Home", "Files", "CogShell", "Storage", "Settings", "Apps", "System", "Themes"];
 
@@ -134,14 +136,12 @@ impl PreviewApp {
 
 impl eframe::App for PreviewApp {
     fn ui(&mut self, ui: &mut egui::Ui, _frame: &mut eframe::Frame) {
-        egui::TopBottomPanel::top("header").show_inside(ui, |ui| {
+        ui.vertical(|ui| {
             ui.heading("◈ COGDESK");
             self.nav(ui);
-        });
-        egui::CentralPanel::default().show_inside(ui, |ui| {
+            ui.separator();
             egui::ScrollArea::vertical().show(ui, |ui| self.page(ui));
-        });
-        egui::TopBottomPanel::bottom("footer").show_inside(ui, |ui| {
+            ui.separator();
             ui.horizontal(|ui| {
                 ui.label("Cogdesk OS");
                 ui.separator();
