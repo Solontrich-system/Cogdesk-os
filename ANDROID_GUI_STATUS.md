@@ -1,41 +1,50 @@
 # Cogdesk Android GUI status
 
-## Direction
+## Current architecture
 
-Cogdesk now has a separate Rust-native graphical application crate at
-`crates/cogdesk-mobile`. The existing Ratatui terminal application remains
-unchanged.
+Cogdesk's Android interface uses Rust, egui, and eframe. CogFS remains the
+filesystem backend. The mobile crate now connects its Files, CogShell, Storage,
+Settings, Apps, System, and Themes screens to existing Cogdesk services.
 
-The graphical shell uses egui/eframe. Eframe supports Android through Winit's
-NativeActivity backend. NativeActivity avoids Java and Kotlin application code.
-The Android package metadata sets API 24 as the minimum Android version.
+The Android entry point uses Winit's NativeActivity backend. API 24 remains
+the minimum Android version. AndroidX is not yet wired into the application.
+Do not replace NativeActivity until the eframe Android lifecycle integration
+has a tested alternative.
 
-## Current implementation
+## Build automation
 
-- Added a separate mobile GUI crate.
-- Added touch-friendly navigation for all eight Cogdesk sections.
-- Added initial Home, Files, CogShell, Storage, Settings, Apps, System,
-  and Themes screens.
-- Added an Android NativeActivity entry point.
-- Kept the existing terminal application intact.
+The GitHub Actions workflow now checks three targets:
 
-## Not complete yet
+- Run workspace tests and build the Linux desktop executable.
+- Build the Android arm64 release package through cargo-apk2.
+- Check and compile the browser crate for WebAssembly.
 
-The screens are an initial UI scaffold. They do not yet call CogFS.
-File operations, command execution, storage metrics, preference persistence,
-and full Android system information still need backend integration.
-Android permissions and scoped storage behavior also need implementation.
-No APK has been built or device-tested yet.
+The workflow uploads build artifacts when each target succeeds. APK output
+depends on cargo-apk2 packaging and the Android SDK/NDK setup.
 
-## Build direction
+## Android platform integration still required
 
-Build the Android shared library for supported ABIs, then package and sign
-the APK with Android build tools. Keep API 24 as the minimum target.
-Test installation and touch behavior on Android 7 and newer devices.
+The Rust application currently uses its native application data root. A full
+Android platform integration still needs:
 
-## References
+- Android Storage Access Framework import and export.
+- Runtime permission handling where Android requires it.
+- Lifecycle-aware background work and notification support.
+- Android-specific system and storage metrics.
+- Device testing across Android versions and screen sizes.
 
-- Eframe Android example:
-  https://github.com/emilk/egui/tree/main/examples/hello_android
-- Winit Android platform guide:
-  https://docs.rs/winit/latest/winit/platform/android/index.html
+Jetpack integration should remain a thin platform layer. Keep CogFS metadata,
+file operations, and application logic in Rust. Use WorkManager for deferrable
+jobs and SAF for user-selected shared files.
+
+## Browser limitations
+
+The browser crate remains a separate preview. It does not run native CogFS
+or share Android private storage. A persistent browser backend needs a
+WebAssembly-compatible storage adapter, such as IndexedDB or OPFS.
+
+## Validation
+
+A successful CI run proves compilation for its configured targets. It does
+not prove APK installation, runtime stability, performance, or feature parity.
+Test the resulting APK on a physical Android device before release.
