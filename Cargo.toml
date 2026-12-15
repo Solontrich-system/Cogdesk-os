@@ -1,6 +1,6 @@
 [workspace]
 resolver = "2"
-members = ["crates/cogfs", "crates/cogdesk", "crates/cogdesk-mobile"]
+members = ["crates/cogfs", "crates/cogdesk", "crates/cogdesk-mobile", "crates/cogdesk-web"]
 
 [workspace.package]
 version = "1.0.0"
