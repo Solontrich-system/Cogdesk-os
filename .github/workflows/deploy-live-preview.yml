@@ -1,3 +1,5 @@
+# Redeploy trigger after GitHub Pages settings confirmation.
+
 name: Deploy Cogdesk Live Preview
 
 on:
