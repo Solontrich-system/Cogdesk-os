@@ -1,0 +1,31 @@
+[package]
+name = "cogdesk-mobile"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lib]
+name = "cogdesk_mobile"
+crate-type = ["cdylib", "rlib"]
+
+[[bin]]
+name = "cogdesk-mobile"
+path = "src/main.rs"
+
+[dependencies]
+eframe = { version = "0.38", default-features = false, features = ["default_fonts", "glow", "android-native-activity"] }
+
+[target.'cfg(target_os = "android")'.dependencies]
+android_logger = "0.15"
+log = "0.4"
+
+[package.metadata.android]
+package = "com.solontrich.cogdesk"
+apk_name = "Cogdesk"
+label = "Cogdesk"
+min_sdk_version = 24
+target_sdk_version = 35
+
+[package.metadata.android.application]
+label = "Cogdesk"
+theme = "@android:style/Theme.Material.Light.NoActionBar"
