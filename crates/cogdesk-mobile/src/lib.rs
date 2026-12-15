@@ -215,14 +215,12 @@ impl CogdeskMobile {
 
 impl eframe::App for CogdeskMobile {
     fn ui(&mut self, ui: &mut egui::Ui, _frame: &mut eframe::Frame) {
-        egui::TopBottomPanel::top("cogdesk_header").show_inside(ui, |ui| {
+        ui.vertical(|ui| {
             ui.heading("◈ COGDESK");
             self.navigation(ui);
-        });
-        egui::CentralPanel::default().show_inside(ui, |ui| {
+            ui.separator();
             egui::ScrollArea::vertical().show(ui, |ui| self.page_content(ui));
-        });
-        egui::TopBottomPanel::bottom("cogdesk_footer").show_inside(ui, |ui| {
+            ui.separator();
             ui.horizontal(|ui| { ui.label("Cogdesk OS"); ui.separator(); ui.label(PAGES[self.page]); });
         });
     }
